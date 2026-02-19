@@ -4,7 +4,7 @@
 #include <chrono>
 #include <rclcpp/rclcpp.hpp>
 
-#define CAMERA_LIST_DIR "/dev/v4l/by-path"
+#define CAMERA_LIST_DIR "/dev"
 
 SensorList& SensorList::instance()
 {

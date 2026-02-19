@@ -18,6 +18,7 @@
 
 #include "image/ImageCapture.hpp"
 #include "sensor_list/SensorList.hpp"
+#include "utility/Utility.hpp"
 
 class ROS2Node;
 

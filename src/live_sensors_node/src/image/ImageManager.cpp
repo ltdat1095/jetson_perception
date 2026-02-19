@@ -25,7 +25,9 @@ void ImageManager::update_sensor_loop() {
             /* Sensor list changed */
             // Clear old topics
             for(const auto& sensor: sensor_list_) {
-                ros2_node_->remove_topic<perception_interfaces::msg::MonoCameraBuffer>(sensor.sensor_path);
+                ros2_node_->remove_topic<perception_interfaces::msg::MonoCameraBuffer>(
+                    Utility::get_device_name(sensor.sensor_path)
+                );
             }
             image_captures_.clear();
 
@@ -39,7 +41,9 @@ void ImageManager::update_sensor_loop() {
                     });
                     capture->start();
                     image_captures_.push_back(std::move(capture));
-                    ros2_node_->create_topic<perception_interfaces::msg::MonoCameraBuffer>(sensor.sensor_path);
+                    ros2_node_->create_topic<perception_interfaces::msg::MonoCameraBuffer>(
+                        Utility::get_device_name(sensor.sensor_path)
+                    );
                 }
             }
         }

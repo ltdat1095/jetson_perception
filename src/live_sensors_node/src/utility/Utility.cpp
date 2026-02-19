@@ -4,6 +4,8 @@
 #include <unistd.h>
 #include <sys/ioctl.h>
 #include <cstring> // for memset
+#include <algorithm>
+#include <cctype>
 
 std::vector<std::string> Utility::get_device_paths(const std::string& directory, const std::string& type_filter)
 {
@@ -12,7 +14,10 @@ std::vector<std::string> Utility::get_device_paths(const std::string& directory,
         if (std::filesystem::exists(directory)) {
             for (const auto& entry : std::filesystem::directory_iterator(directory)) {
                 std::string filename = entry.path().filename().string();
-                if (filename.find(type_filter) != std::string::npos) {
+                // Check if filename starts with "video" and follows with digits
+                if (filename.find(type_filter) == 0 && 
+                    filename.length() > type_filter.length() && 
+                    std::all_of(filename.begin() + type_filter.length(), filename.end(), ::isdigit)) {
                     paths.push_back(entry.path().string()); // Return full path for opening device!
                 }
             }
@@ -41,4 +46,10 @@ struct v4l2_format Utility::get_image_format(const std::string& device_path)
 
     close(fd);
     return fmt;
+}
+
+std::string Utility::get_device_name(const std::string& device_path)
+{
+    // Return the filename part of the path, e.g., "video0" from "/dev/video0"
+    return std::filesystem::path(device_path).filename().string();
 }
