@@ -7,30 +7,6 @@ project(live_sensors_node)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# ==================================================
-# Resolve NumPy include dir
-# ==================================================
-if(NOT DEFINED Python3_NumPy_INCLUDE_DIR)
-  file(GLOB _NUMPY_INCLUDE
-    "$ENV{SDKTARGETSYSROOT}/opt/ros/$ENV{ROS_DISTRO}/lib/python3*/site-packages/numpy/core/include"
-    "$ENV{SDKTARGETSYSROOT}/usr/lib/python3*/site-packages/numpy/core/include"
-    "/usr/lib/python3*/site-packages/numpy/core/include"
-    "/usr/local/lib/python3*/site-packages/numpy/core/include"
-  )
-  if(_NUMPY_INCLUDE)
-    list(GET _NUMPY_INCLUDE 0 Python3_NumPy_INCLUDE_DIR)
-  endif()
-endif()
-
-if(NOT Python3_NumPy_INCLUDE_DIR)
-  message(WARNING "NumPy include dir not found automatically. Using fallback/default or user supplied.")
-  # Fallback or let it fail if critical, but user seems to have it in a specific path
-endif()
-
-set(Python3_NumPy_INCLUDE_DIR
-    "${Python3_NumPy_INCLUDE_DIR}"
-    CACHE PATH "NumPy include dir" FORCE)
-
 # --------------------------------------------------
 # Required packages
 # --------------------------------------------------

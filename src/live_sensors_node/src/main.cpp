@@ -41,8 +41,8 @@ int main(int argc, char *argv[])
             msg.sensors.push_back(info_msg);
         }
 
-        ros2_node->create_topic<perception_interfaces::msg::SensorList>("sensor_list");
-        ros2_node->publish<perception_interfaces::msg::SensorList>("sensor_list", msg);
+        ros2_node->create_topic<perception_interfaces::msg::SensorList>("/sensor_list");
+        ros2_node->publish<perception_interfaces::msg::SensorList>("/sensor_list", msg);
         // for (const auto& sensor : sensor_list)
         // {
         //     // Get format
