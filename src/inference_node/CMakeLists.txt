@@ -26,7 +26,7 @@ find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(builtin_interfaces REQUIRED)
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(GST REQUIRED gstreamer-1.0 gstreamer-app-1.0 gstreamer-rtsp-server-1.0)
+pkg_check_modules(GST REQUIRED gstreamer-1.0 gstreamer-app-1.0 gstreamer-rtsp-server-1.0 gstreamer-allocators-1.0 gstreamer-video-1.0)
 
 # --------------------------------------------------
 # Build node
@@ -34,6 +34,7 @@ pkg_check_modules(GST REQUIRED gstreamer-1.0 gstreamer-app-1.0 gstreamer-rtsp-se
 add_executable(inference_node
   src/main.cpp
   src/InferenceManager.cpp
+  src/ipc/FdReceiver.cpp
   src/ros2/ROS2Node.cpp
 )
 

@@ -1,6 +1,6 @@
 #include "ros2/ROS2Node.hpp"
 #include <perception_interfaces/msg/sensor_list.hpp>
-#include <perception_interfaces/msg/mono_camera_buffer.hpp>
+#include <sensor_msgs/msg/image.hpp>
 
 ROS2Node::ROS2Node(const std::string& node_name) : Node(node_name)
 {
@@ -42,6 +42,6 @@ template void ROS2Node::create_topic<perception_interfaces::msg::SensorList>(con
 template void ROS2Node::remove_topic<perception_interfaces::msg::SensorList>(const std::string&);
 template void ROS2Node::publish<perception_interfaces::msg::SensorList>(const std::string&, const perception_interfaces::msg::SensorList&);
 
-template void ROS2Node::create_topic<perception_interfaces::msg::MonoCameraBuffer>(const std::string&);
-template void ROS2Node::remove_topic<perception_interfaces::msg::MonoCameraBuffer>(const std::string&);
-template void ROS2Node::publish<perception_interfaces::msg::MonoCameraBuffer>(const std::string&, const perception_interfaces::msg::MonoCameraBuffer&);
+template void ROS2Node::create_topic<sensor_msgs::msg::Image>(const std::string&);
+template void ROS2Node::remove_topic<sensor_msgs::msg::Image>(const std::string&);
+template void ROS2Node::publish<sensor_msgs::msg::Image>(const std::string&, const sensor_msgs::msg::Image&);

@@ -53,3 +53,18 @@ std::string Utility::get_device_name(const std::string& device_path)
     // Return the filename part of the path, e.g., "video0" from "/dev/video0"
     return std::filesystem::path(device_path).filename().string();
 }
+
+int Utility::get_device_index(const std::string& device_path)
+{
+    const std::string device_name = get_device_name(device_path);
+    const std::string prefix = "video";
+    if (device_name.rfind(prefix, 0) != 0 || device_name.size() <= prefix.size()) {
+        return -1;
+    }
+
+    try {
+        return std::stoi(device_name.substr(prefix.size()));
+    } catch (const std::exception&) {
+        return -1;
+    }
+}
