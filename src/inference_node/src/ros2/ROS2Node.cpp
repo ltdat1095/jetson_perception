@@ -1,7 +1,7 @@
 #include "ros2/ROS2Node.hpp"
 #include <perception_interfaces/msg/sensor_list.hpp>
-#include <perception_interfaces/msg/mono_camera_buffer.hpp>
 #include <perception_interfaces/msg/inference_result.hpp>
+#include <sensor_msgs/msg/image.hpp>
 #include <rclcpp/subscription_traits.hpp>
 
 ROS2Node::ROS2Node(const std::string& node_name) : Node(node_name)
@@ -82,12 +82,12 @@ template void ROS2Node::publish<perception_interfaces::msg::SensorList>(const st
 template void ROS2Node::create_subscription<perception_interfaces::msg::SensorList>(const std::string&, std::function<void(perception_interfaces::msg::SensorList::SharedPtr)>);
 template void ROS2Node::remove_subscription<perception_interfaces::msg::SensorList>(const std::string&);
 
-// Explicit instantiation for MonoCameraBuffer
-template void ROS2Node::create_topic<perception_interfaces::msg::MonoCameraBuffer>(const std::string&);
-template void ROS2Node::remove_topic<perception_interfaces::msg::MonoCameraBuffer>(const std::string&);
-template void ROS2Node::publish<perception_interfaces::msg::MonoCameraBuffer>(const std::string&, const perception_interfaces::msg::MonoCameraBuffer&);
-template void ROS2Node::create_subscription<perception_interfaces::msg::MonoCameraBuffer>(const std::string&, std::function<void(perception_interfaces::msg::MonoCameraBuffer::SharedPtr)>);
-template void ROS2Node::remove_subscription<perception_interfaces::msg::MonoCameraBuffer>(const std::string&);
+// Explicit instantiation for Image
+template void ROS2Node::create_topic<sensor_msgs::msg::Image>(const std::string&);
+template void ROS2Node::remove_topic<sensor_msgs::msg::Image>(const std::string&);
+template void ROS2Node::publish<sensor_msgs::msg::Image>(const std::string&, const sensor_msgs::msg::Image&);
+template void ROS2Node::create_subscription<sensor_msgs::msg::Image>(const std::string&, std::function<void(sensor_msgs::msg::Image::SharedPtr)>);
+template void ROS2Node::remove_subscription<sensor_msgs::msg::Image>(const std::string&);
 
 // Explicit instantiation for InferenceResult
 template std::shared_ptr<rclcpp::Publisher<perception_interfaces::msg::InferenceResult>> ROS2Node::create_publisher<perception_interfaces::msg::InferenceResult>(const std::string&, int);

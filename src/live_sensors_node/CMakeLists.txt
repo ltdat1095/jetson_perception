@@ -35,6 +35,7 @@ add_executable(live_sensors_node
   src/sensor_list/SensorList.cpp
   src/utility/Utility.cpp
   src/ros2/ROS2Node.cpp
+  src/ipc/FdPublisher.cpp
   src/image/ImageManager.cpp
   src/image/ImageCapture.cpp
 )

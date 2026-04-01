@@ -4,6 +4,7 @@
  */
 
 #include "ImageCapture.hpp"
+#include "utility/Utility.hpp"
 #include <stdexcept>
 #include <iostream>
 #include <cstring>
@@ -36,18 +37,20 @@ void ImageCapture::init_pipeline() {
         return; 
     }
 
-    // Pipeline construction:
-    // v4l2src -> nvvideoconvert -> capsfilter -> appsink
-    // We strive for zero-copy where possible using DeepStream plugins.
-    // 
-    // Construct pipeline description string.
-    // Example: 
-    // v4l2src device=/dev/video0 ! video/x-raw,format=YUY2,width=1920,height=1080,framerate=30/1 ! nvvideoconvert ! video/x-raw(memory:NVMM),format=RGBA ! appsink
+    // Jetson CSI cameras exposed as /dev/videoN are backed by Argus rather than a
+    // directly consumable V4L2 RGB stream, so use nvarguscamerasrc and derive the
+    // sensor-id from the video device index.
+    // Data stays in GPU/NVMM memory through nvarguscamerasrc and nvvidconv.
+    const int sensor_id = Utility::get_device_index(device_path_);
+    if (sensor_id < 0) {
+        throw std::runtime_error("Failed to derive sensor-id from device path: " + device_path_);
+    }
 
-    std::string pipeline_desc = 
-        "v4l2src device=" + device_path_ + " ! "
-        "nvvideoconvert ! "
-        "video/x-raw(memory:NVMM), format=RGBA ! "
+    std::string pipeline_desc =
+        "nvarguscamerasrc sensor-id=" + std::to_string(sensor_id) + " ! "
+        "video/x-raw(memory:NVMM),width=1920,height=1080,framerate=30/1,format=NV12 ! "
+        "nvvidconv ! "
+        "video/x-raw(memory:NVMM),format=RGBA ! "
         "appsink name=mysink emit-signals=true max-buffers=1 drop=true";
 
     GError* error = nullptr;
@@ -218,12 +221,17 @@ void ImageCapture::worker_loop() {
              continue; 
         }
 
+        // This worker loop runs on the CPU. It does not transform pixels itself;
+        // it only reads the GstBuffer metadata and forwards the NvBufSurface
+        // handle produced by the GPU-backed pipeline.
         // Process the sample
         GstBuffer* buffer = gst_sample_get_buffer(sample);
         if (buffer) {
             GstMapInfo map;
             if (gst_buffer_map(buffer, &map, GST_MAP_READ)) {
                 
+                // DeepStream exposes the GPU/NVMM surface through the mapped
+                // buffer payload. The pixels still live in GPU-managed memory.
                 // DeepStream NvBufSurface extraction
                 NvBufSurface* surface = (NvBufSurface*)map.data;
 
